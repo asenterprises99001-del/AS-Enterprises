@@ -1165,36 +1165,82 @@ body,
 </div>
 <!-- END NEW MODULE: CASH BOOK HISTORY -->
                 
-                <!-- START NEW DASHBOARD MODULE -->
+              <!-- START NEW DASHBOARD MODULE -->
                 <div id="Dashboard" class="module-content active">
-                    <h2 class="panel-title">Dashboard</h2>
+                    <h2 class="panel-title">📊 Overall Business Dashboard</h2>
                     
-                    <!-- 1. Today's Summary -->
+                    <!-- 1. Sales & Customer Summary (Farokht aur Udhaar) -->
                     <div class="dashboard-section">
-                        <h3 class="section-title">Today's Summary</h3>
+                        <h3 class="section-title">💰 Sales & Customer Overview (Farokht Ka Khata)</h3>
                         <div class="dashboard-grid">
                             <div class="dashboard-card">
-                                <p class="card-title">Today's Total Sales</p>
-                                <h2 id="dashboard-total-sales" class="card-value sales">Rs. 0.00</h2>
+                                <p class="card-title">Total Sales (Kul Farokht)</p>
+                                <h2 id="dashboard-total-sales-amount" class="card-value sales">Rs. 0.00</h2>
                             </div>
                             <div class="dashboard-card">
-                                <p class="card-title">Today's Total Expenses</p>
+                                <p class="card-title">Total Payments Received (Wasooli)</p>
+                                <h2 id="dashboard-total-received" class="card-value info">Rs. 0.00</h2>
+                            </div>
+                            <div class="dashboard-card">
+                                <p class="card-title">Customer Receivables (Market Udhaar)</p>
+                                <h2 id="dashboard-total-receivables" class="card-value danger">Rs. 0.00</h2>
+                            </div>
+                            <div class="dashboard-card">
+                                <p class="card-title">Total Expenses (Kul Ikhrajat)</p>
                                 <h2 id="dashboard-total-expenses" class="card-value expenses">Rs. 0.00</h2>
-                            </div>
-                            <div class="dashboard-card">
-                                <p class="card-title">Today's Total Purchases</p>
-                                <h2 id="dashboard-total-purchases" class="card-value purchases">Rs. 0.00</h2>
-                            </div>
-                             <div class="dashboard-card">
-                                <p class="card-title">Total Receivables</p>
-                                <h2 id="dashboard-total-receivables" class="card-value cash">Rs. 0.00</h2>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 2. Quick Actions -->
+                    <!-- 2. Stock & Inventory Overview (Dukan Ka Maal) -->
                     <div class="dashboard-section">
-                        <h3 class="section-title">Quick Actions</h3>
+                        <h3 class="section-title">📦 Stock & Inventory Overview (Mojooda aur Bika Maal)</h3>
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <p class="card-title">Available Stock (Mojooda Tadaad)</p>
+                                <h2 id="dashboard-stock-qty" class="card-value warning">0 Units</h2>
+                            </div>
+                            <div class="dashboard-card">
+                                <p class="card-title">Stock Worth (Mojooda Maal Ki Keemat)</p>
+                                <h2 id="dashboard-stock-value" class="card-value info">Rs. 0.00</h2>
+                            </div>
+                            <div class="dashboard-card">
+                                <p class="card-title">Total Sold Stock (Bika Hua Maal - Tadaad)</p>
+                                <h2 id="dashboard-sold-qty" class="card-value sales">0 Units</h2>
+                            </div>
+                            <div class="dashboard-card">
+                                <p class="card-title">Sold Stock Amount (Bikay Maal Ki Raqam)</p>
+                                <h2 id="dashboard-sold-amount" class="card-value sales">Rs. 0.00</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Purchases & Supplier Overview (Khareedari aur Supplier Khata) -->
+                    <div class="dashboard-section">
+                        <h3 class="section-title">🛒 Purchases & Supplier Overview (Supplier Ka Hisab)</h3>
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <p class="card-title">Total Purchases (Kul Khareedari)</p>
+                                <h2 id="dashboard-total-purchases" class="card-value purchases">Rs. 0.00</h2>
+                            </div>
+                            <div class="dashboard-card">
+                                <p class="card-title">Purchased Quantity / Weight</p>
+                                <h2 id="dashboard-purchased-qty-weight" class="card-value info">0 Items | 0 KG</h2>
+                            </div>
+                            <div class="dashboard-card">
+                                <p class="card-title">Paid to Suppliers (Ada Ki Gayi Raqam)</p>
+                                <h2 id="dashboard-purchases-paid" class="card-value sales">Rs. 0.00</h2>
+                            </div>
+                            <div class="dashboard-card">
+                                <p class="card-title">Supplier Payables (Supplier Ka Baaqi Udhaar)</p>
+                                <h2 id="dashboard-total-payables" class="card-value danger">Rs. 0.00</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Quick Actions -->
+                    <div class="dashboard-section">
+                        <h3 class="section-title">⚡ Quick Actions</h3>
                         <div class="quick-actions-grid">
                             <button class="btn btn-success" onclick="openModule(event, 'PartialPayments')">💰 Create New Invoice</button>
                             <button class="btn btn-primary" onclick="openModule(event, 'PurchaseProductPayment')">🛒 Add New Purchase</button>
@@ -1202,42 +1248,33 @@ body,
                         </div>
                     </div>
 
-                    <!-- 3. Important Alerts -->
+                    <!-- 5. Important Alerts & Outstanding Khata -->
                     <div class="dashboard-section">
-                         <h3 class="section-title">Important Alerts</h3>
+                         <h3 class="section-title">⚠️ Important Alerts & Outstanding Lists</h3>
                          <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap: 20px;">
                             <div class="dashboard-card">
-                                <h4 class="card-title">Low Stock Items</h4>
-                                <ul id="dashboard-low-stock-list">
-                                    <!-- Low stock items will be populated by JS -->
-                                </ul>
+                                <h4 class="card-title">Low Stock Items (Khatam Hone Wala Maal)</h4>
+                                <ul id="dashboard-low-stock-list"></ul>
                             </div>
                             <div class="dashboard-card">
-                                <h4 class="card-title">Due Payments (Receivables)</h4>
-                                <ul id="dashboard-due-payments-list">
-                                    <!-- Due payments will be populated by JS -->
-                                </ul>
+                                <h4 class="card-title">Customer Due Balances (Market Udhaar)</h4>
+                                <ul id="dashboard-due-payments-list"></ul>
                             </div>
                          </div>
                     </div>
                     
-                    <!-- 4. Business Overview -->
-                     <div class="dashboard-section">
-                         <h3 class="section-title">Business Overview</h3>
-                         <div class="dashboard-grid">
+                    <!-- 6. Top Selling & Supplier Due Details -->
+                    <div class="dashboard-section">
+                         <h3 class="section-title">📈 Business Insights</h3>
+                         <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap: 20px;">
                              <div class="dashboard-card">
                                  <h4 class="card-title">Top Selling Products</h4>
-                                 <ul id="dashboard-top-products-list">
-                                     <!-- Top selling products will be populated by JS -->
-                                 </ul>
+                                 <ul id="dashboard-top-products-list"></ul>
                              </div>
-                              <div class="dashboard-card">
-                                <h4 class="card-title">Total Payables</h4>
-                                 <h2 id="dashboard-total-payables" class="card-value expenses">Rs. 0.00</h2>
-                                 <ul id="dashboard-due-purchases-list">
-                                    <!-- Due purchases will be populated by JS -->
-                                </ul>
-                            </div>
+                             <div class="dashboard-card">
+                                 <h4 class="card-title">Pending Supplier Payments (Supplier List)</h4>
+                                 <ul id="dashboard-due-purchases-list"></ul>
+                             </div>
                          </div>
                     </div>
 
@@ -3567,39 +3604,104 @@ function refreshAll() {
     updateSellReturnSummaryCards(); 
 }
 
-// --- NEW DASHBOARD FUNCTIONS ---
+// --- NEW OVERALL TOTAL DASHBOARD FUNCTION ---
 function renderDashboard() {
-    const getTodayString = () => getLocalDateString(getCloudDate());
-    const todayStr = getTodayString();
+    // ==========================================
+    // 1. SALES & CUSTOMER CALCULATIONS (LIFETIME)
+    // ==========================================
+    let totalSalesAmount = 0;
+    let totalReceivedAmount = 0;
+    let totalCustomerReceivables = 0;
 
-    const todaysSales = partialPaymentInvoices
-        .filter(inv => getLocalDateString(inv.createdAt) === todayStr)
-        .reduce((sum, inv) => sum + inv.paidAmount, 0);
+    partialPaymentInvoices.forEach(inv => {
+        totalSalesAmount += (inv.totalAmount || 0);
+        totalReceivedAmount += (inv.paidAmount || 0);
+        totalCustomerReceivables += (inv.remainingBalance || 0);
+    });
 
-    const todaysExpenses = expenses
-        .filter(exp => getLocalDateString(exp.date) === todayStr)
-        .reduce((sum, exp) => sum + exp.amount, 0);
+    const totalExpenses = expenses.reduce((sum, exp) => sum + (exp.amount || 0), 0);
 
-    const todaysPurchases = purchaseLog
-        .filter(log => getLocalDateString(log.date) === todayStr)
-        .reduce((sum, log) => sum + (log.grandTotal || log.totalCost), 0);
+    // Set Sales UI
+    document.getElementById('dashboard-total-sales-amount').textContent = `${CURRENCY_SYMBOL}${totalSalesAmount.toFixed(2)}`;
+    document.getElementById('dashboard-total-received').textContent = `${CURRENCY_SYMBOL}${totalReceivedAmount.toFixed(2)}`;
+    document.getElementById('dashboard-total-receivables').textContent = `${CURRENCY_SYMBOL}${totalCustomerReceivables.toFixed(2)}`;
+    document.getElementById('dashboard-total-expenses').textContent = `${CURRENCY_SYMBOL}${totalExpenses.toFixed(2)}`;
 
-    // NAYI LINE YAHAN ADD KAREIN
-    const totalReceivables = partialPaymentInvoices.reduce((sum, inv) => sum + inv.remainingBalance, 0);
+    // ==========================================
+    // 2. STOCK & INVENTORY CALCULATIONS
+    // ==========================================
+    let totalAvailableStockQty = 0;
+    let totalAvailableStockValue = 0;
 
-const netSales = todaysSales - todaysExpenses;
-document.getElementById('dashboard-total-sales').textContent = `${CURRENCY_SYMBOL}${netSales.toFixed(2)}`;    document.getElementById('dashboard-total-expenses').textContent = `${CURRENCY_SYMBOL}${todaysExpenses.toFixed(2)}`;
-    document.getElementById('dashboard-total-purchases').textContent = `${CURRENCY_SYMBOL}${todaysPurchases.toFixed(2)}`;
-    document.getElementById('dashboard-total-receivables').textContent = `${CURRENCY_SYMBOL}${totalReceivables.toFixed(2)}`;
-    
+    products.forEach(p => {
+        const qty = (p.quantity || 0);
+        totalAvailableStockQty += qty;
+        // Worth selling price ya cost price ke mutabiq
+        const itemRate = (p.costPrice > 0 ? p.costPrice : p.price) || 0;
+        totalAvailableStockValue += (qty * itemRate);
+    });
 
-    // 2. Important Alerts
-    // Low Stock
+    let totalSoldStockQty = 0;
+    let totalSoldStockAmount = 0;
+
+    partialPaymentInvoices.forEach(inv => {
+        (inv.invoiceItems || []).forEach(item => {
+            totalSoldStockQty += (item.quantity || 0);
+            totalSoldStockAmount += ((item.quantity || 0) * (item.price || 0));
+        });
+    });
+
+    // Sell Returns ko deduct karein
+    sellReturnsLog.forEach(ret => {
+        (ret.creditedItems || []).forEach(item => {
+            totalSoldStockQty -= (item.quantity || 0);
+            totalSoldStockAmount -= (item.subtotal || 0);
+        });
+    });
+
+    if (totalSoldStockQty < 0) totalSoldStockQty = 0;
+    if (totalSoldStockAmount < 0) totalSoldStockAmount = 0;
+
+    // Set Stock UI
+    document.getElementById('dashboard-stock-qty').textContent = `${totalAvailableStockQty} Units`;
+    document.getElementById('dashboard-stock-value').textContent = `${CURRENCY_SYMBOL}${totalAvailableStockValue.toFixed(2)}`;
+    document.getElementById('dashboard-sold-qty').textContent = `${totalSoldStockQty} Units`;
+    document.getElementById('dashboard-sold-amount').textContent = `${CURRENCY_SYMBOL}${totalSoldStockAmount.toFixed(2)}`;
+
+    // ==========================================
+    // 3. PURCHASES & SUPPLIER CALCULATIONS
+    // ==========================================
+    let totalPurchasesAmount = 0;
+    let totalPurchasedItemsCount = 0;
+    let totalPurchasedKG = 0;
+    let totalPaidToSuppliers = 0;
+    let totalSupplierPayables = 0;
+
+    purchaseLog.forEach(log => {
+        totalPurchasesAmount += (log.grandTotal || log.totalCost || 0);
+        totalPaidToSuppliers += (log.paidAmount || 0);
+        totalSupplierPayables += (log.remainingBalance || 0);
+
+        (log.items || []).forEach(item => {
+            totalPurchasedItemsCount += (item.quantity || 0);
+            totalPurchasedKG += (item.totalKg || (item.quantity * (item.kgPerUnit || 0)) || 0);
+        });
+    });
+
+    // Set Purchase UI
+    document.getElementById('dashboard-total-purchases').textContent = `${CURRENCY_SYMBOL}${totalPurchasesAmount.toFixed(2)}`;
+    document.getElementById('dashboard-purchased-qty-weight').textContent = `${totalPurchasedItemsCount} Items | ${totalPurchasedKG.toFixed(1)} KG`;
+    document.getElementById('dashboard-purchases-paid').textContent = `${CURRENCY_SYMBOL}${totalPaidToSuppliers.toFixed(2)}`;
+    document.getElementById('dashboard-total-payables').textContent = `${CURRENCY_SYMBOL}${totalSupplierPayables.toFixed(2)}`;
+
+    // ==========================================
+    // 4. LOW STOCK ALERTS
+    // ==========================================
     const lowStockList = document.getElementById('dashboard-low-stock-list');
     lowStockList.innerHTML = '';
     const lowStockItems = products.filter(p => p.quantity <= (p.lowStockThreshold || 5));
     if (lowStockItems.length === 0) {
-        lowStockList.innerHTML = '<li class="empty-state">No low stock items.</li>';
+        lowStockList.innerHTML = '<li class="empty-state">Tamam stock behtareen hai (No low stock).</li>';
     } else {
         lowStockItems.forEach(p => {
             const li = document.createElement('li');
@@ -3608,27 +3710,30 @@ document.getElementById('dashboard-total-sales').textContent = `${CURRENCY_SYMBO
         });
     }
 
-    // Due Payments (Receivables)
+    // ==========================================
+    // 5. CUSTOMER DUE BALANCES (RECEIVABLES)
+    // ==========================================
     const duePaymentsList = document.getElementById('dashboard-due-payments-list');
     duePaymentsList.innerHTML = '';
-    const dueInvoices = partialPaymentInvoices.filter(inv => inv.remainingBalance > 0);
+    const dueInvoices = partialPaymentInvoices.filter(inv => inv.remainingBalance > 0.01);
     if (dueInvoices.length === 0) {
-        duePaymentsList.innerHTML = '<li class="empty-state">No outstanding payments.</li>';
+        duePaymentsList.innerHTML = '<li class="empty-state">Market ka koi udhaar baaqi nahi hai.</li>';
     } else {
         dueInvoices.slice(0, 5).forEach(inv => { 
             const li = document.createElement('li');
-            li.innerHTML = `<span class="item-name">${inv.customerName}</span><span class="item-value">${CURRENCY_SYMBOL}${inv.remainingBalance.toFixed(2)}</span>`;
+            li.innerHTML = `<span class="item-name">${inv.customerName} (${inv.customerPhone})</span><span class="item-value danger">${CURRENCY_SYMBOL}${inv.remainingBalance.toFixed(2)}</span>`;
             duePaymentsList.appendChild(li);
         });
     }
 
-    // 3. Business Overview
-    // Top Selling Products
+    // ==========================================
+    // 6. TOP SELLING PRODUCTS
+    // ==========================================
     const topProductsList = document.getElementById('dashboard-top-products-list');
     topProductsList.innerHTML = '';
     const productSales = {};
     partialPaymentInvoices.forEach(inv => {
-        inv.invoiceItems.forEach(item => {
+        (inv.invoiceItems || []).forEach(item => {
             if (!productSales[item.name]) {
                 productSales[item.name] = 0;
             }
@@ -3638,32 +3743,29 @@ document.getElementById('dashboard-total-sales').textContent = `${CURRENCY_SYMBO
 
     const sortedProducts = Object.entries(productSales).sort((a, b) => b[1] - a[1]);
     if (sortedProducts.length === 0) {
-        topProductsList.innerHTML = '<li class="empty-state">No sales data available.</li>';
+        topProductsList.innerHTML = '<li class="empty-state">Abhi koi sales record nahi hai.</li>';
     } else {
         sortedProducts.slice(0, 5).forEach(([name, qty]) => { 
             const li = document.createElement('li');
-            li.innerHTML = `<span class="item-name">${name}</span><span class="item-value">${qty} sold</span>`;
+            li.innerHTML = `<span class="item-name">${name}</span><span class="item-value sales">${qty} sold</span>`;
             topProductsList.appendChild(li);
         });
     }
-    
-    // Total Payables
-    const totalPayables = purchaseLog
-        .reduce((sum, log) => sum + log.remainingBalance, 0);
-    document.getElementById('dashboard-total-payables').textContent = `${CURRENCY_SYMBOL}${totalPayables.toFixed(2)}`;
-    
-    // Due Purchases (Payables)
+
+    // ==========================================
+    // 7. SUPPLIER DUE LIST (PAYABLES)
+    // ==========================================
     const duePurchasesList = document.getElementById('dashboard-due-purchases-list');
     duePurchasesList.innerHTML = '';
-    const duePurchases = purchaseLog.filter(log => log.remainingBalance > 0);
+    const duePurchases = purchaseLog.filter(log => log.remainingBalance > 0.01);
     if (duePurchases.length === 0) {
-        duePurchasesList.innerHTML = '<li class="empty-state">No outstanding payables.</li>';
+        duePurchasesList.innerHTML = '<li class="empty-state">Suppliers ka koi udhaar baaqi nahi hai.</li>';
     } else {
         duePurchases.slice(0, 5).forEach(log => {
              const purchaser = purchasers.find(p => p.id === log.purchaserId);
-             if(purchaser) {
+             if (purchaser) {
                 const li = document.createElement('li');
-                li.innerHTML = `<span class="item-name">${purchaser.name}</span><span class="item-value danger">${CURRENCY_SYMBOL}${log.remainingBalance.toFixed(2)}</span>`;
+                li.innerHTML = `<span class="item-name">${purchaser.name} (Bill #${log.billNo || '-'})</span><span class="item-value danger">${CURRENCY_SYMBOL}${log.remainingBalance.toFixed(2)}</span>`;
                 duePurchasesList.appendChild(li);
              }
         });
