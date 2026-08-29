@@ -1383,27 +1383,15 @@ body,
         <div class="form-grid">
             <!-- 1. Product Name -->
             <label for="new-product-name">Product Name:</label>
-            <input type="text" id="new-product-name" class="form-control" placeholder="Enter product name (e.g., 45KG Cylinder, 11.8KG Cylinder)">
+            <input type="text" id="new-product-name" class="form-control" placeholder="Product ka naam likhein (e.g. 45KG Cylinder, 11.8KG Cylinder)">
 
-            <!-- 2. Unit Weight / KG per Unit -->
-            <label for="new-product-kg">Unit Weight (KG):</label>
-            <input type="number" id="new-product-kg" class="form-control" placeholder="e.g., 45, 11.8 (or 0 for non-weight items)" step="0.01">
-
-            <!-- 3. Cost Price (Purchase Rate) -->
-            <label for="new-product-cost-price">Cost Price (Khareed):</label>
-            <input type="number" id="new-product-cost-price" class="form-control" placeholder="Purchase price per unit">
-
-            <!-- 4. Selling Price (Sale Rate) -->
+            <!-- 2. Selling Price (Farokht Rate) -->
             <label for="new-product-price">Selling Price (Farokht):</label>
-            <input type="number" id="new-product-price" class="form-control" placeholder="Selling price per unit">
+            <input type="number" id="new-product-price" class="form-control" placeholder="Selling price per unit (Sale rate)">
 
-            <!-- 5. Opening Stock -->
-            <label for="new-product-opening-stock" id="label-opening-stock">Opening Stock:</label>
-            <input type="number" id="new-product-opening-stock" class="form-control" placeholder="Initial stock in shop (e.g., 10)">
-
-            <!-- 6. Low Stock Alert -->
+            <!-- 3. Low Stock Alert -->
             <label for="new-product-low-stock">Low Stock Alert:</label>
-            <input type="number" id="new-product-low-stock" class="form-control" placeholder="Alert threshold (e.g., 5)">
+            <input type="number" id="new-product-low-stock" class="form-control" placeholder="Kitne bachne par alert aye? (e.g. 5)">
         </div>
 
         <div class="manage-buttons">
@@ -1420,10 +1408,9 @@ body,
             <thead>
                 <tr>
                     <th>Product Name</th>
-                    <th>Unit Weight (KG)</th>
                     <th>Current Stock</th>
-                    <th>Cost Price</th>
-                    <th>Selling Price</th>
+                    <th>Latest Cost Price (Khareed)</th>
+                    <th>Selling Price (Farokht)</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -1431,7 +1418,6 @@ body,
         </table>
     </div>
 </div>
-
 
                 <!-- NEW: Partial Payments Module -->
 <div id="PartialPayments" class="module-content">
@@ -3771,17 +3757,19 @@ function renderDashboard() {
         });
     }
 }
-// --- END NEW DASHBOARD FUNCTIONS ---
 function addManagedProduct() {
-    const name = document.getElementById('new-product-name').value.trim();
-    const kgPerUnit = parseFloat(document.getElementById('new-product-kg').value) || 0;
-    const costPrice = parseFloat(document.getElementById('new-product-cost-price').value) || 0;
-    const price = parseFloat(document.getElementById('new-product-price').value);
-    const openingStock = parseInt(document.getElementById('new-product-opening-stock').value) || 0;
-    const lowStockThreshold = parseInt(document.getElementById('new-product-low-stock').value) || 5;
+    const nameInput = document.getElementById('new-product-name');
+    const priceInput = document.getElementById('new-product-price');
+    const lowStockInput = document.getElementById('new-product-low-stock');
+
+    if (!nameInput || !priceInput) return;
+
+    const name = nameInput.value.trim();
+    const price = parseFloat(priceInput.value);
+    const lowStockThreshold = parseInt(lowStockInput ? lowStockInput.value : 5) || 5;
     
     if (!name || isNaN(price) || price < 0) {
-        alert("Product name aur Selling Price likhna lazmi hai.");
+        alert("Product Name aur Selling Price likhna lazmi hai.");
         return;
     }
     if (products.some(p => p.name.toLowerCase() === name.toLowerCase())) {
@@ -3792,10 +3780,10 @@ function addManagedProduct() {
     const newProduct = {
         id: 'p' + Date.now(),
         name: name,
-        kgPerUnit: kgPerUnit,
-        costPrice: costPrice,
-        price: price,
-        quantity: openingStock,
+        kgPerUnit: 0,       // Purchase karne par auto update hoga
+        costPrice: 0,       // Purchase karne par auto update hoga
+        price: price,       // Selling Price jo aapne set ki
+        quantity: 0,        // Stock Purchase se barhega
         lowStockThreshold: lowStockThreshold
     };
 
@@ -3808,7 +3796,7 @@ function addManagedProduct() {
     populatePurchaseProductSelect();
 }
 
-// 2. Manage Products List Render Karna (Without Image Column)
+// 2. Table Render Karna
 function renderManageProductsList() {
     const tbody = document.getElementById('manage-products-list-body');
     if (!tbody) return;
@@ -3818,19 +3806,19 @@ function renderManageProductsList() {
     const filteredProducts = products.filter(p => p && p.name && p.name.toLowerCase().includes(searchQuery));
 
     if (filteredProducts.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Koi product nahi mila.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Koi product nahi mila.</td></tr>';
         return;
     }
 
     filteredProducts.forEach(p => {
         const row = document.createElement('tr');
-        const kgDisplay = p.kgPerUnit > 0 ? `${p.kgPerUnit} KG` : '-';
+        const costDisplay = (p.costPrice && p.costPrice > 0) ? `${CURRENCY_SYMBOL}${p.costPrice.toFixed(2)}` : '<span style="color:#64748b;">Not Purchased Yet</span>';
+        
         row.innerHTML = `
             <td><strong>${p.name}</strong></td>
-            <td style="color: var(--warning-color); font-weight: bold;">${kgDisplay}</td>
-            <td style="font-weight: bold; color: ${p.quantity <= (p.lowStockThreshold || 5) ? 'var(--danger-color)' : 'var(--text-light)'};">${p.quantity}</td>
-            <td>${CURRENCY_SYMBOL}${(p.costPrice || 0).toFixed(2)}</td>
-            <td>${CURRENCY_SYMBOL}${p.price.toFixed(2)}</td>
+            <td style="font-weight: bold; color: ${p.quantity <= (p.lowStockThreshold || 5) ? 'var(--danger-color)' : 'var(--success-color)'};">${p.quantity}</td>
+            <td style="color: var(--warning-color); font-weight: bold;">${costDisplay}</td>
+            <td style="font-weight: bold; color: var(--info-color);">${CURRENCY_SYMBOL}${p.price.toFixed(2)}</td>
             <td> 
                 <button class="btn btn-sm btn-info" onclick="openStockUpdateModal('${p.id}')">Stock</button>
                 <button class="btn btn-sm btn-warning" onclick="editProduct('${p.id}')">Edit</button>
@@ -3846,81 +3834,80 @@ function editProduct(productId) {
     if (!product) return;
 
     selectedProductIdToManage = productId;
-    document.getElementById('manage-product-form-title').textContent = "Edit Product";
-    document.getElementById('new-product-name').value = product.name;
-    document.getElementById('new-product-kg').value = product.kgPerUnit || '';
-    document.getElementById('new-product-cost-price').value = product.costPrice || '';
-    document.getElementById('new-product-price').value = product.price;
-    document.getElementById('new-product-low-stock').value = product.lowStockThreshold || 5;
+    const titleEl = document.getElementById('manage-product-form-title');
+    if (titleEl) titleEl.textContent = `Edit Product: ${product.name}`;
 
-    // Edit ke waqt Opening Stock field hide rahegi
-    document.getElementById('label-opening-stock').style.display = 'none';
-    document.getElementById('new-product-opening-stock').style.display = 'none';
+    const nameInput = document.getElementById('new-product-name');
+    const priceInput = document.getElementById('new-product-price');
+    const lowStockInput = document.getElementById('new-product-low-stock');
 
-    document.getElementById('btn-add-managed-product').style.display = 'none';
-    document.getElementById('btn-save-managed-product').style.display = 'inline-flex';
-    document.getElementById('btn-cancel-edit-managed-product').style.display = 'inline-flex';
+    if (nameInput) nameInput.value = product.name;
+    if (priceInput) priceInput.value = product.price;
+    if (lowStockInput) lowStockInput.value = product.lowStockThreshold || 5;
+
+    const btnAdd = document.getElementById('btn-add-managed-product');
+    const btnSave = document.getElementById('btn-save-managed-product');
+    const btnCancel = document.getElementById('btn-cancel-edit-managed-product');
+
+    if (btnAdd) btnAdd.style.display = 'none';
+    if (btnSave) btnSave.style.display = 'inline-flex';
+    if (btnCancel) btnCancel.style.display = 'inline-flex';
 }
 
-function openStockUpdateModal(productId) {
-    selectedProductIdForStockUpdate = productId;
-    const product = products.find(p => p.id === productId);
+// 4. Edit Save Karna
+function saveManagedProductChanges() {
+    if (!selectedProductIdToManage) return;
+
+    const product = products.find(p => p.id === selectedProductIdToManage);
     if (!product) return;
 
-    document.getElementById('stock-modal-product-name').textContent = product.name;
-    document.getElementById('stock-modal-current-qty').textContent = product.quantity;
-    document.getElementById('stock-update-quantity').value = '';
-    document.getElementById('stock-update-reason').value = '';
-    document.getElementById('stock-update-action').value = 'add';
-    
-    document.getElementById('stock-update-modal').style.display = 'flex';
-}
+    const nameInput = document.getElementById('new-product-name');
+    const priceInput = document.getElementById('new-product-price');
+    const lowStockInput = document.getElementById('new-product-low-stock');
 
-function closeStockUpdateModal() {
-    document.getElementById('stock-update-modal').style.display = 'none';
-    selectedProductIdForStockUpdate = null;
-}
+    const newName = nameInput ? nameInput.value.trim() : '';
+    const newPrice = priceInput ? parseFloat(priceInput.value) : 0;
+    const newLowStock = lowStockInput ? (parseInt(lowStockInput.value) || 5) : 5;
 
-function handleStockUpdate() {
-    if (!selectedProductIdForStockUpdate) return;
-    const product = products.find(p => p.id === selectedProductIdForStockUpdate);
-    if (!product) return;
-
-    const action = document.getElementById('stock-update-action').value;
-    const quantity = parseInt(document.getElementById('stock-update-quantity').value);
-    const reason = document.getElementById('stock-update-reason').value.trim() || 'Manual Update';
-
-    if (isNaN(quantity) || quantity <= 0) {
-        alert("Please enter a valid positive quantity.");
+    if (!newName || isNaN(newPrice) || newPrice < 0) {
+        alert("Product name aur Selling Price likhna lazmi hai.");
         return;
     }
-    
-    if (action === 'add') {
-        product.quantity += quantity;
-    } else { 
-        product.quantity -= quantity;
-    }
 
-    stockUpdatesLog.push({
-        id: 'su' + Date.now(),
-        date: new Date().toISOString(),
-        productId: product.id,
-        productName: product.name,
-        action: action,
-        quantity: quantity,
-        reason: reason
-    });
-    saveStockUpdatesLog();
+    product.name = newName;
+    product.price = newPrice;
+    product.lowStockThreshold = newLowStock;
 
     saveProducts();
-    alert("Stock updated successfully!");
-    closeStockUpdateModal();
-    refreshAll();
+    alert("Product details update ho gayin!");
+    
+    resetManagedProductForm();
+    renderManageProductsList();
+    refreshAll(); 
 }
-// --- END MANAGE PRODUCTS FUNCTIONS ---
 
+function resetManagedProductForm() {
+    selectedProductIdToManage = null;
 
-// --- PARTIAL PAYMENTS FUNCTIONS ---
+    const titleEl = document.getElementById('manage-product-form-title');
+    if (titleEl) titleEl.textContent = "Add New Product";
+
+    const nameInput = document.getElementById('new-product-name');
+    const priceInput = document.getElementById('new-product-price');
+    const lowStockInput = document.getElementById('new-product-low-stock');
+
+    if (nameInput) nameInput.value = '';
+    if (priceInput) priceInput.value = '';
+    if (lowStockInput) lowStockInput.value = '';
+
+    const btnAdd = document.getElementById('btn-add-managed-product');
+    const btnSave = document.getElementById('btn-save-managed-product');
+    const btnCancel = document.getElementById('btn-cancel-edit-managed-product');
+
+    if (btnAdd) btnAdd.style.display = 'inline-flex';
+    if (btnSave) btnSave.style.display = 'none';
+    if (btnCancel) btnCancel.style.display = 'none';
+}
 
 function togglePaymentMode(mode) {
     currentPaymentMode = mode;
@@ -10248,46 +10235,6 @@ function populateManageProductVendorList() {
     });
 }
 
-// ==========================================
-// MANAGE PRODUCTS (CLEAN - NO IMAGES, NO VENDOR)
-// ==========================================
-
-function addManagedProduct() {
-    const name = document.getElementById('new-product-name').value.trim();
-    const kgPerUnit = parseFloat(document.getElementById('new-product-kg').value) || 0;
-    const costPrice = parseFloat(document.getElementById('new-product-cost-price').value) || 0;
-    const price = parseFloat(document.getElementById('new-product-price').value);
-    const openingStock = parseInt(document.getElementById('new-product-opening-stock').value) || 0;
-    const lowStockThreshold = parseInt(document.getElementById('new-product-low-stock').value) || 5;
-    
-    if (!name || isNaN(price) || price < 0) {
-        alert("Product name aur Selling Price likhna lazmi hai.");
-        return;
-    }
-    if (products.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-        alert("Is naam ka product pehle se mojud hai.");
-        return;
-    }
-
-    const newProduct = {
-        id: 'p' + Date.now(),
-        name: name,
-        kgPerUnit: kgPerUnit,
-        costPrice: costPrice,
-        price: price,
-        quantity: openingStock,
-        lowStockThreshold: lowStockThreshold
-    };
-
-    products.push(newProduct);
-    saveProducts();
-    alert("Product kamyabi se add ho gaya!");
-    
-    resetManagedProductForm();
-    renderManageProductsList();
-    populatePurchaseProductSelect();
-}
-
 function renderManageProductsList() {
     const tbody = document.getElementById('manage-products-list-body');
     if (!tbody) return;
@@ -10319,26 +10266,6 @@ function renderManageProductsList() {
     });
 }
 
-function editProduct(productId) {
-    const product = products.find(p => p.id === productId);
-    if (!product) return;
-
-    selectedProductIdToManage = productId;
-    document.getElementById('manage-product-form-title').textContent = "Edit Product";
-    document.getElementById('new-product-name').value = product.name;
-    document.getElementById('new-product-kg').value = product.kgPerUnit || '';
-    document.getElementById('new-product-cost-price').value = product.costPrice || '';
-    document.getElementById('new-product-price').value = product.price;
-    document.getElementById('new-product-low-stock').value = product.lowStockThreshold || 5;
-
-    document.getElementById('label-opening-stock').style.display = 'none';
-    document.getElementById('new-product-opening-stock').style.display = 'none';
-
-    document.getElementById('btn-add-managed-product').style.display = 'none';
-    document.getElementById('btn-save-managed-product').style.display = 'inline-flex';
-    document.getElementById('btn-cancel-edit-managed-product').style.display = 'inline-flex';
-}
-
 function saveManagedProductChanges() {
     if (!selectedProductIdToManage) return;
 
@@ -10367,28 +10294,6 @@ function saveManagedProductChanges() {
     renderManageProductsList();
     refreshAll(); 
 }
-
-function resetManagedProductForm() {
-    selectedProductIdToManage = null;
-    document.getElementById('manage-product-form-title').textContent = "Add New Product";
-    document.getElementById('new-product-name').value = '';
-    document.getElementById('new-product-kg').value = '';
-    document.getElementById('new-product-cost-price').value = '';
-    document.getElementById('new-product-price').value = '';
-    document.getElementById('new-product-opening-stock').value = '';
-    document.getElementById('new-product-low-stock').value = '';
-
-    document.getElementById('label-opening-stock').style.display = 'block';
-    document.getElementById('new-product-opening-stock').style.display = 'block';
-
-    document.getElementById('btn-add-managed-product').style.display = 'inline-flex';
-    document.getElementById('btn-save-managed-product').style.display = 'none';
-    document.getElementById('btn-cancel-edit-managed-product').style.display = 'none';
-}
-
-// ==========================================
-// PURCHASE AUTO-FILL & MATH
-// ==========================================
 
 function handlePurchaseProductSelectAutoFill() {
     const searchInput = document.getElementById('purchase-item-search');
@@ -10583,6 +10488,69 @@ function recordPurchase() {
     alert("Purchase kamyabi se record ho gayi! Product Stock aur Unit Weight (KG) auto-update ho gaya.");
     generatePurchaseReceiptPDF(newPurchaseLogEntry);
     clearPurchaseForm();
+    refreshAll();
+}
+
+// ==========================================
+// STOCK UPDATE MODAL FUNCTIONS (RESTORED)
+// ==========================================
+
+function openStockUpdateModal(productId) {
+    selectedProductIdForStockUpdate = productId;
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+
+    document.getElementById('stock-modal-product-name').textContent = product.name;
+    document.getElementById('stock-modal-current-qty').textContent = product.quantity;
+    document.getElementById('stock-update-quantity').value = '';
+    document.getElementById('stock-update-reason').value = '';
+    document.getElementById('stock-update-action').value = 'add';
+    
+    document.getElementById('stock-update-modal').style.display = 'flex';
+}
+
+function closeStockUpdateModal() {
+    const modal = document.getElementById('stock-update-modal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+    selectedProductIdForStockUpdate = null;
+}
+
+function handleStockUpdate() {
+    if (!selectedProductIdForStockUpdate) return;
+    const product = products.find(p => p.id === selectedProductIdForStockUpdate);
+    if (!product) return;
+
+    const action = document.getElementById('stock-update-action').value;
+    const quantity = parseInt(document.getElementById('stock-update-quantity').value);
+    const reason = document.getElementById('stock-update-reason').value.trim() || 'Manual Update';
+
+    if (isNaN(quantity) || quantity <= 0) {
+        alert("Please enter a valid positive quantity.");
+        return;
+    }
+    
+    if (action === 'add') {
+        product.quantity += quantity;
+    } else { 
+        product.quantity -= quantity;
+    }
+
+    stockUpdatesLog.push({
+        id: 'su' + Date.now(),
+        date: new Date().toISOString(),
+        productId: product.id,
+        productName: product.name,
+        action: action,
+        quantity: quantity,
+        reason: reason
+    });
+    saveStockUpdatesLog();
+
+    saveProducts();
+    alert("Stock updated successfully!");
+    closeStockUpdateModal();
     refreshAll();
 }
 
