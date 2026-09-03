@@ -1940,66 +1940,66 @@ body,
                      <h2 id="purchase-form-title" class="panel-title">Record New Purchase</h2>
                      <div class="manage-form">
                         <!-- Purchaser Selection -->
-                        <h3>Purchaser & Order Details</h3>
-                        <div class="form-grid">
-                           <label for="purchase-purchaser-search">Select Purchaser:</label>
-                           <input type="text" id="purchase-purchaser-search" class="form-control" list="purchaser-list-payment" placeholder="Type to search Name or Phone...">
-                           <label for="purchase-bill-no">Bill Number:</label>
-                           <input type="text" id="purchase-bill-no" class="form-control" placeholder="Enter bill number for this purchase">
-                           <datalist id="purchaser-list-payment"></datalist>
-                           <label for="purchase-date">Purchase Date:</label>
-                           <input type="date" id="purchase-date" class="form-control">
-                        </div>
-                        
-                        <!-- START NEW: Purchaser History -->
-                        <div id="purchaser-history-container" style="display:none;">
-                            <h3>Previous Purchase History</h3>
-                            <div class="table-container" style="max-height: 250px; overflow-y: auto;">
-                                <table class="cart-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Image</th>
-                                            <th>Product</th>
-                                            <th>Qty</th>
-                                            <th>Price</th>
-                                            <th>Date</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="purchaser-history-table-body"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <!-- END NEW: Purchaser History -->
 
+<h3>Purchaser & Order Details</h3>
+<div class="form-grid">
+   <label for="purchase-purchaser-search">Select Purchaser:</label>
+   <input type="text" id="purchase-purchaser-search" class="form-control" list="purchaser-list-payment" placeholder="Type to search Name or Phone...">
+   <datalist id="purchaser-list-payment"></datalist>
 
-                        <hr style="border-color: var(--border-color); margin: 20px 0;">
+   <!-- Bill Number: Readonly aur auto-generated styling ke sath -->
+   <label for="purchase-bill-no">Bill Number:</label>
+   <input type="text" id="purchase-bill-no" class="form-control" readonly style="background-color: #0f172a; color: #14b8a6; font-weight: bold; cursor: not-allowed;">
 
-                        <!-- Add Items -->
-                        <!-- Add Items -->
-<!-- Add Items to Purchase -->
-<h3>Add Products to Purchase</h3>
-<div class="form-grid" style="grid-template-columns: 2fr 1.2fr 1fr 1.2fr 1.2fr 1.2fr auto; gap: 10px; align-items: center;">
-    <!-- 1. UPDATED TAG 1: Product Search -->
-    <input type="text" id="purchase-item-search" class="form-control" list="purchase-product-list" placeholder="Search product..." oninput="handlePurchaseProductSelectAutoFill()" onchange="handlePurchaseProductSelectAutoFill()">
-    <datalist id="purchase-product-list"></datalist>
+   <label for="purchase-date">Purchase Date:</label>
+   <input type="date" id="purchase-date" class="form-control">
+</div>
 
-    <!-- 2. Unit Price (Khareed Rate) -->
-    <input type="number" id="purchase-item-price" class="form-control" placeholder="Unit Price (Cost)" oninput="calculateCylinderMath()" onchange="calculateCylinderMath()">
+<!-- Add Items to Purchase Section (Compact Width) -->
+<h3 style="margin-top: 25px;">Add Products to Purchase</h3>
+<div style="display: grid; grid-template-columns: 250px 100px 85px 110px 110px 115px auto; gap: 10px; align-items: flex-end; max-width: 860px;">
+    
+    <!-- 1. Product Search -->
+    <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Product</label>
+        <input type="text" id="purchase-item-search" class="form-control" list="purchase-product-list" placeholder="Search product..." oninput="handlePurchaseProductSelectAutoFill()" onchange="handlePurchaseProductSelectAutoFill()">
+        <datalist id="purchase-product-list"></datalist>
+    </div>
+
+    <!-- 2. Unit Price (Cost) -->
+    <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Unit Price</label>
+        <input type="number" id="purchase-item-price" class="form-control" placeholder="0.00" oninput="calculateCylinderMath()" onchange="calculateCylinderMath()">
+    </div>
 
     <!-- 3. Quantity (Tadad) -->
-    <input type="number" id="purchase-item-quantity" class="form-control" placeholder="Units (Qty)" oninput="calculateCylinderMath()" onchange="calculateCylinderMath()">
+    <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Qty</label>
+        <input type="number" id="purchase-item-quantity" class="form-control" placeholder="0" oninput="calculateCylinderMath()" onchange="calculateCylinderMath()">
+    </div>
 
-    <!-- 4. UPDATED TAG 2: Unit Weight (KG) -->
-    <input type="number" id="purchase-item-kg-per-unit" class="form-control" placeholder="Unit Weight (KG)" step="0.01" oninput="calculateCylinderMath()" onchange="calculateCylinderMath()">
-    
-    <!-- 5. Total KG (Auto Calculated) -->
-    <input type="number" id="purchase-total-kg" class="form-control" placeholder="Total KG" readonly style="background-color: #1e293b; color: #f59e0b; font-weight: bold;">
+    <!-- 4. Unit Weight (KG) -->
+    <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Weight (KG)</label>
+        <input type="number" id="purchase-item-kg-per-unit" class="form-control" placeholder="0.00" step="0.01" oninput="calculateCylinderMath()" onchange="calculateCylinderMath()">
+    </div>
 
-    <!-- 6. Total Price (Auto Calculated) -->
-    <input type="number" id="purchase-total-price" class="form-control" placeholder="Total Price" readonly style="background-color: #1e293b; color: #14b8a6; font-weight: bold;">
-    
+    <!-- 5. Total KG -->
+    <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #f59e0b; margin-bottom: 6px;">Total KG</label>
+        <input type="number" id="purchase-total-kg" class="form-control" placeholder="0.00" readonly style="background-color: #0f172a; color: #f59e0b; font-weight: bold; cursor: not-allowed;">
+    </div>
+
+    <!-- 6. Total Price -->
+    <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #14b8a6; margin-bottom: 6px;">Total Price</label>
+        <input type="number" id="purchase-total-price" class="form-control" placeholder="0.00" readonly style="background-color: #0f172a; color: #14b8a6; font-weight: bold; cursor: not-allowed;">
+    </div>
+
     <!-- 7. Add Button -->
-    <button id="btn-add-purchase-item" class="btn btn-primary" style="padding: 10px;">Add</button>
+    <div>
+        <button id="btn-add-purchase-item" class="btn btn-primary" style="padding: 10px 50px; height: 42px;">Add</button>
+    </div>
 </div>
 
 
@@ -2692,6 +2692,25 @@ function calculateAutoFields() {
 
     document.getElementById('d-bill').value = bill.toFixed(2);
     document.getElementById('d-net-balance').value = netBalance.toFixed(2);
+}
+
+// Auto Bill Number Generate karne ka function
+function generateNextPurchaseBillNumber() {
+    let nextNum = 1001;
+    if (Array.isArray(purchaseLog) && purchaseLog.length > 0) {
+        // Purane bills mein se numbers nikal kar check karega
+        const billNumbers = purchaseLog
+            .map(p => {
+                const match = String(p.billNo || '').match(/\d+/);
+                return match ? parseInt(match[0], 10) : 0;
+            })
+            .filter(n => !isNaN(n) && n > 0);
+
+        if (billNumbers.length > 0) {
+            nextNum = Math.max(...billNumbers) + 1;
+        }
+    }
+    return `BILL-${nextNum}`;
 }
 
 // 2. Save Function (Data Firebase mein save karne ke liye)
@@ -4182,17 +4201,80 @@ function renderPartialPaymentTable() {
         <td>${CURRENCY_SYMBOL}${invoice.paidAmount.toFixed(2)}</td>
         <td style="color: ${remainingColor}; font-weight: bold;">${CURRENCY_SYMBOL}${invoice.remainingBalance.toFixed(2)}</td>
         <td><span class="${statusClass}">${invoice.status}</span></td>
-        <td>
-            <button class="btn btn-sm btn-info" onclick="openPaymentModal('${invoice.invoiceId}')" ${isFullyPaid ? 'disabled' : ''}>Add Payment</button>
-            <button class="btn btn-sm btn-secondary" onclick="openViewPaymentsModal('${invoice.invoiceId}')">View Payments</button> 
-            <button class="btn btn-sm btn-warning" onclick="editSaleInvoice('${invoice.invoiceId}')">Edit</button>
-            <button class="btn btn-sm btn-primary" onclick="generateInvoicePDF('${invoice.invoiceId}')">PDF</button>
-            <button class="btn btn-sm btn-danger" onclick="initiateSellReturn('${invoice.invoiceId}')">Return</button>
-        </td>
+   <td>
+    <button class="btn btn-sm btn-info" onclick="openPaymentModal('${invoice.invoiceId}')" ${isFullyPaid ? 'disabled' : ''}>Add Payment</button>
+    <button class="btn btn-sm btn-secondary" onclick="openViewPaymentsModal('${invoice.invoiceId}')">View Payments</button> 
+    <button class="btn btn-sm btn-warning" onclick="editSaleInvoice('${invoice.invoiceId}')">Edit</button>
+    <button class="btn btn-sm btn-primary" onclick="generateInvoicePDF('${invoice.invoiceId}')">PDF</button>
+    <!-- NAYA WHATSAPP BUTTON -->
+    <button class="btn btn-sm" style="background-color: #25D366 !important; color: white !important; font-weight: bold;" onclick="sendInvoiceWhatsApp('${invoice.invoiceId}')">📱 WhatsApp</button>
+    <button class="btn btn-sm btn-danger" onclick="initiateSellReturn('${invoice.invoiceId}')">Return</button>
+    <button class="btn btn-sm btn-danger" style="background-color: #b91c1c !important;" onclick="deleteSaleInvoice('${invoice.invoiceId}')">Delete</button>
+</td>
     `;
     tbody.appendChild(row);
 });
 }
+
+// --- DELETE SALE INVOICE & REVERT STOCK / CASH BOOK ---
+function deleteSaleInvoice(invoiceId) {
+    const invoice = partialPaymentInvoices.find(inv => inv.invoiceId == invoiceId);
+    if (!invoice) {
+        alert("Invoice record nahi mila!");
+        return;
+    }
+
+    const confirmMsg = `Khatra! Kya aap waqai Invoice #${invoice.invoiceId} (${invoice.customerName}) ko mukammal delete karna chahte hain?\n\nIs se:\n1. Bika hua maal wapas Stock mein jama (restore) ho jayega.\n2. Cash Book se Advance aur is invoice ki tamam wasooliyan (Payments) delete ho jayengi.\n3. Ye invoice account se hamesha ke liye khatam ho jayegi.`;
+
+    if (!confirm(confirmMsg)) {
+        return;
+    }
+
+    // 1. Stock Restore karein (Jo maal bika tha wo wapas inventory mein add ho jayega)
+    if (invoice.invoiceItems && Array.isArray(invoice.invoiceItems)) {
+        invoice.invoiceItems.forEach(item => {
+            const product = products.find(p => p.id === item.id);
+            if (product) {
+                product.quantity += (item.quantity || 0); // Quantity wapas barha di
+            }
+        });
+        saveProducts();
+    }
+
+    // 2. Cash Book se Initial Sale / Advance entry delete karein
+    cashBookLog = cashBookLog.filter(cb => cb.id !== ('cb_sale_' + invoice.invoiceId));
+
+    // 3. Cash Book se is invoice ki baad wali tamam payments (Installments) delete karein
+    if (invoice.payments && Array.isArray(invoice.payments)) {
+        invoice.payments.forEach(p => {
+            if (p.paymentId) {
+                cashBookLog = cashBookLog.filter(cb => cb.id !== ('cb_spay_' + p.paymentId));
+            }
+        });
+    }
+
+    // 4. Agar is invoice par koi Sell Return hui thi to uska record aur cash book entry bhi saaf karein
+    const linkedReturns = sellReturnsLog.filter(ret => ret.originalInvoiceId == invoiceId);
+    linkedReturns.forEach(ret => {
+        cashBookLog = cashBookLog.filter(cb => cb.id !== ('cb_ret_' + ret.id));
+    });
+    sellReturnsLog = sellReturnsLog.filter(ret => ret.originalInvoiceId != invoiceId);
+
+    // 5. Invoices ki list se is invoice ko mukammal delete karein
+    partialPaymentInvoices = partialPaymentInvoices.filter(inv => inv.invoiceId != invoiceId);
+
+    // 6. Cash Book ka balance dobara calculate karein aur data save karein
+    recalculateCashBookBalances();
+    savePartialPaymentInvoices();
+    saveCashBookLog();
+    saveSellReturnsLog();
+
+    alert(`Invoice #${invoiceId} aur uska tamam record account aur Cash Book se mukammal delete ho gaya!`);
+    
+    // 7. Screen aur Dashboard ko refresh karein
+    refreshAll();
+}
+
 
 function openPaymentModal(invoiceId) {
     selectedInvoiceId = invoiceId;
@@ -5848,6 +5930,10 @@ function handlePurchaserSelectionForNewPurchase() {
     const datalist = document.getElementById('purchaser-list-payment');
     const historyContainer = document.getElementById('purchaser-history-container');
     const historyTbody = document.getElementById('purchaser-history-table-body');
+    
+    // Agar elements page par na hon to yahin stop ho jaye taake code crash na ho
+    if (!historyContainer || !historyTbody) return;
+
     let foundPurchaser = null;
 
     for (let option of datalist.options) {
@@ -5879,7 +5965,7 @@ function handlePurchaserSelectionForNewPurchase() {
             });
             historyContainer.style.display = 'block';
         } else {
-             historyTbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No purchase history found for this purchaser.</td></tr>';
+            historyTbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No purchase history found for this purchaser.</td></tr>';
             historyContainer.style.display = 'block';
         }
     } else {
@@ -5950,15 +6036,18 @@ function clearPurchaseForm() {
     }
     
     editingPurchaseLogId = null;
-    purchaseCart =[];
+    purchaseCart = [];
     document.getElementById('purchase-form-title').textContent = "Record New Purchase";
     document.getElementById('btn-record-purchase').style.display = 'inline-flex';
     document.getElementById('btn-save-purchase-changes').style.display = 'none';
 
     document.getElementById('purchase-purchaser-search').value = '';
     document.getElementById('purchase-purchaser-search').disabled = false;
-    document.getElementById('purchase-bill-no').value = '';
-    document.getElementById('purchase-date').value = '';
+    
+    // Yahan auto bill number set karein:
+    document.getElementById('purchase-bill-no').value = generateNextPurchaseBillNumber();
+    
+    document.getElementById('purchase-date').value = getLocalDateString(getCloudDate());
     document.getElementById('purchase-advance-payment').value = '';
     document.getElementById('purchase-payment-method').value = 'Cash';
 
@@ -5974,7 +6063,10 @@ function clearPurchaseForm() {
     document.getElementById('purchase-account-details').value = '';
     handlePaymentMethodChange(document.getElementById('purchase-payment-method'), document.getElementById('purchase-payment-details-container'));
 
-    document.getElementById('purchaser-history-container').style.display = 'none';
+    const histContainer = document.getElementById('purchaser-history-container');
+if (histContainer) {
+    histContainer.style.display = 'none';
+}
     renderPurchaseCart(); 
 }
 
@@ -8478,9 +8570,12 @@ function renderPurchaseHistoryTable() {
             <td>${CURRENCY_SYMBOL}${log.paidAmount.toFixed(2)}</td>
             <td style="color: ${balanceColor}; font-weight: bold;">${CURRENCY_SYMBOL}${log.remainingBalance.toFixed(2)}</td>
             <td>
-                <button class="btn btn-sm btn-warning" onclick="editPurchaseLog('${log.id}')">Edit</button>
-                <button class="btn btn-sm btn-primary" onclick="generatePurchaseReceiptPDF(${JSON.stringify(log).replace(/"/g, '&quot;')})">PDF</button>
-            </td>
+    <button class="btn btn-sm btn-warning" onclick="editPurchaseLog('${log.id}')">Edit</button>
+    <button class="btn btn-sm btn-primary" onclick="generatePurchaseReceiptPDF(${JSON.stringify(log).replace(/"/g, '&quot;')})">PDF</button>
+    <!-- NAYA WHATSAPP BUTTON -->
+    <button class="btn btn-sm" style="background-color: #25D366 !important; color: white !important; font-weight: bold;" onclick="sendPurchaseWhatsApp('${log.id}')">📱 WhatsApp</button>
+    <button class="btn btn-sm btn-danger" onclick="deletePurchaseLog('${log.id}')">Delete</button>
+</td>
         `;
         tbody.appendChild(row);
     });
@@ -8509,6 +8604,7 @@ async function editPurchaseLog(logId) {  // <-- Yahan async lagaya hai
     
     document.getElementById('purchase-purchaser-search').disabled = true;
     document.getElementById('purchase-date').value = log.date;
+    document.getElementById('purchase-bill-no').value = log.billNo || '';
 
     purchaseCart = JSON.parse(JSON.stringify(log.items));
 
@@ -8600,6 +8696,105 @@ function savePurchaseChanges() {
     if(historyTab) openModule({ currentTarget: historyTab }, 'PurchaseHistory');
 
     clearPurchaseForm();
+    refreshAll();
+}
+
+// --- DELETE PURCHASE RECORD & CLEAN CASH BOOK / STOCK ---
+function deletePurchaseLog(logId) {
+    const log = purchaseLog.find(l => l.id === logId);
+    if (!log) {
+        alert("Purchase record nahi mila.");
+        return;
+    }
+
+    const purchaser = purchasers.find(p => p.id === log.purchaserId);
+    const pName = purchaser ? purchaser.name : 'Purchaser';
+
+    const confirmMsg = `Kya aap waqai Bill #${log.billNo || log.id} (${pName}) ko mukammal delete karna chahte hain?\n\nIs se:\n1. Stock wapas minus (revert) ho jayega.\n2. Cash Book se Advance payment aur baqi tamam adaigi nikal di jayegi.\n3. Purchase history se ye bill hamesha ke liye delete ho jayega.`;
+
+    if (!confirm(confirmMsg)) {
+        return;
+    }
+
+    // 1. Stock Revert karein (Kyunke khareedari delete ho rahi hai to stock kam hoga)
+    if (log.items && Array.isArray(log.items)) {
+        log.items.forEach(item => {
+            const product = products.find(p => p.id === item.productId);
+            if (product) {
+                product.quantity -= (item.quantity || 0);
+                if (product.quantity < 0) product.quantity = 0; // Stock negative na ho
+            }
+        });
+        saveProducts();
+    }
+
+    // 2. Cash Book se Advance Payment entry delete karein
+    cashBookLog = cashBookLog.filter(cb => cb.id !== ('cb_pch_' + log.id));
+
+    // 3. Cash Book se is bill ki baqi tamam payments (ptxn) bhi delete karein
+    if (log.payments && Array.isArray(log.payments)) {
+        log.payments.forEach(p => {
+            if (p.txnId) {
+                cashBookLog = cashBookLog.filter(cb => cb.id !== p.txnId);
+            }
+        });
+    }
+
+    // 4. Purchase Log se is bill ko delete karein
+    purchaseLog = purchaseLog.filter(l => l.id !== logId);
+
+    // 5. Cash book ka balance dobara calculate karein aur save karein
+    recalculateCashBookBalances();
+    savePurchaseLog();
+    saveCashBookLog();
+
+    alert("Purchase Record, Stock aur Cash Book se tamam entry kamyabi se delete ho gayi!");
+    refreshAll();
+}
+
+function deleteEntirePurchaser(purchaserId) {
+    const purchaser = purchasers.find(p => p.id === purchaserId);
+    if (!purchaser) return;
+
+    if (!confirm(`Khatra! Kya aap waqai "${purchaser.name}" ka pura khata aur tamam purani purchases/payments delete karna chahte hain?`)) {
+        return;
+    }
+
+    // 1. Is purchaser ke tamam bills nikal kar unka stock aur cash book saaf karein
+    const logsToDelete = purchaseLog.filter(l => l.purchaserId === purchaserId);
+    logsToDelete.forEach(log => {
+        // Stock revert
+        if (log.items) {
+            log.items.forEach(item => {
+                const product = products.find(p => p.id === item.productId);
+                if (product) {
+                    product.quantity -= (item.quantity || 0);
+                    if (product.quantity < 0) product.quantity = 0;
+                }
+            });
+        }
+        // Advance cash book clean
+        cashBookLog = cashBookLog.filter(cb => cb.id !== ('cb_pch_' + log.id));
+        // Payments clean
+        if (log.payments) {
+            log.payments.forEach(p => {
+                if (p.txnId) cashBookLog = cashBookLog.filter(cb => cb.id !== p.txnId);
+            });
+        }
+    });
+
+    // 2. Data arrays se nikalen
+    purchaseLog = purchaseLog.filter(l => l.purchaserId !== purchaserId);
+    purchasers = purchasers.filter(p => p.id !== purchaserId);
+
+    // 3. Recalculate aur Save
+    saveProducts();
+    recalculateCashBookBalances();
+    savePurchasers();
+    savePurchaseLog();
+    saveCashBookLog();
+
+    alert(`Purchaser "${purchaser.name}" aur uska tamam record har jagah se delete kar diya gaya.`);
     refreshAll();
 }
 
@@ -9234,14 +9429,14 @@ if (moduleName === 'SellReturn') {
             populatePurchaserDatalist('purchaser-list-payment');
             populatePurchaserDatalist('purchaser-list-add-payment');
         }
-        if (moduleName === 'PurchaseProductPayment') {
-            await dbFetchPurchasers();
-            await dbFetchProducts();
-            await dbFetchPurchaseLog();
-            clearPurchaseForm();
-            populatePurchaserDatalist('purchaser-list-payment');
-            populatePurchaseProductSelect();
-        }
+       if (moduleName === 'PurchaseProductPayment') {
+    await dbFetchPurchasers();
+    await dbFetchProducts();
+    await dbFetchPurchaseLog();
+    clearPurchaseForm(); // Yeh function khud naya Bill No set kar dega
+    populatePurchaserDatalist('purchaser-list-payment');
+    populatePurchaseProductSelect();
+}
         if (moduleName === 'PurchaseAddPayment') {
             await dbFetchPurchasers();
             await dbFetchPurchaseLog();
@@ -10552,6 +10747,266 @@ function handleStockUpdate() {
     alert("Stock updated successfully!");
     closeStockUpdateModal();
     refreshAll();
+}
+
+// --- 1. PHONE NUMBER FORMATTER (PAKISTANI FORMAT) ---
+// --- 1. NUMBER FORMATTER (PAKISTANI 92 FORMAT) ---
+function formatWhatsAppNumber(phone) {
+    if (!phone) return null;
+    let clean = phone.replace(/[^0-9]/g, ''); // Faltu characters hatayein
+    
+    // Agar 03 se shuru ho to 92 lagayen
+    if (clean.startsWith('0')) {
+        clean = '92' + clean.slice(1);
+    } else if (clean.startsWith('3') && clean.length === 10) {
+        clean = '92' + clean;
+    }
+    return clean.length >= 10 ? clean : null;
+}
+
+// --- 2. POS CUSTOMER INVOICE WHATSAPP (DIRECT CHAT OPEN) ---
+async function sendInvoiceWhatsApp(invoiceId) {
+    const invoice = partialPaymentInvoices.find(inv => inv.invoiceId == invoiceId);
+    if (!invoice) {
+        alert("Invoice nahi mili!");
+        return;
+    }
+
+    let phone = invoice.customerPhone;
+    let cleanPhone = formatWhatsAppNumber(phone);
+
+    // Agar number save na ho to prompt poochega
+    if (!cleanPhone || phone === 'N/A' || phone === '0000') {
+        const inputPhone = prompt("Customer ka WhatsApp number likhein (e.g. 03001234567):");
+        if (!inputPhone) return;
+        cleanPhone = formatWhatsAppNumber(inputPhone);
+        if (!cleanPhone) {
+            alert("Ghalat phone number!");
+            return;
+        }
+    }
+
+    // WhatsApp text message ka format
+    const shopName = appSettings.restaurantName || "POS Bill";
+    let msgText = `*${shopName}*\n`;
+    msgText += `---------------------------------\n`;
+    msgText += `Salam! Ye aapka Bill / Invoice hai:\n\n`;
+    msgText += `📄 *Invoice #:* ${invoice.invoiceId}\n`;
+    msgText += `👤 *Customer:* ${invoice.customerName}\n`;
+    msgText += `💰 *Total Bill:* ${CURRENCY_SYMBOL} ${invoice.totalAmount.toFixed(2)}\n`;
+    msgText += `✅ *Paid Amount:* ${CURRENCY_SYMBOL} ${invoice.paidAmount.toFixed(2)}\n`;
+    msgText += `⏳ *Remaining Balance:* ${CURRENCY_SYMBOL} ${invoice.remainingBalance.toFixed(2)}\n`;
+    msgText += `📌 *Status:* ${invoice.status}\n`;
+    msgText += `---------------------------------\n`;
+    msgText += `Shukriya!`;
+
+    // 1. PDF create karke background mein download kar dein
+    const doc = new jsPDF();
+    let yPos = 15;
+    doc.setFontSize(22); doc.setFont('helvetica', 'bold'); doc.setTextColor(0, 0, 0);
+    doc.text(shopName, 105, yPos, { align: 'center' }); yPos += 8;
+    doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+    doc.text(appSettings.restaurantAddress || '', 105, yPos, { align: 'center' }); yPos += 5;
+    doc.text(`Phone: ${appSettings.restaurantPhone || ''}`, 105, yPos, { align: 'center' }); yPos += 10;
+    doc.setFontSize(15); doc.text(`INVOICE (#${invoice.invoiceId}) - ${invoice.status.toUpperCase()}`, 105, yPos, { align: 'center' }); yPos += 8;
+
+    const detailsData = [
+        ['Customer Name:', invoice.customerName],
+        ['Phone:', invoice.customerPhone],
+        ['Date:', new Date(invoice.createdAt).toLocaleDateString()]
+    ];
+    doc.autoTable({ startY: yPos, body: detailsData, theme: 'plain', styles: { fontSize: 10 } });
+    yPos = doc.previousAutoTable.finalY + 5;
+
+    const itemsData = (invoice.invoiceItems || []).map(i => [
+        i.name,
+        i.quantity,
+        `${CURRENCY_SYMBOL} ${i.price.toFixed(2)}`,
+        `${CURRENCY_SYMBOL} ${(i.quantity * i.price).toFixed(2)}`
+    ]);
+    doc.autoTable({
+        startY: yPos,
+        head: [['Product Name', 'Qty', 'Unit Price', 'Total']],
+        body: itemsData,
+        theme: 'grid',
+        headStyles: { fillColor: [240, 240, 240], textColor: [0, 0, 0] }
+    });
+    yPos = doc.previousAutoTable.finalY + 8;
+
+    const sumData = [
+        ['Grand Total:', `${CURRENCY_SYMBOL} ${invoice.totalAmount.toFixed(2)}`],
+        ['Paid Amount:', `${CURRENCY_SYMBOL} ${invoice.paidAmount.toFixed(2)}`],
+        ['Remaining Balance:', `${CURRENCY_SYMBOL} ${invoice.remainingBalance.toFixed(2)}`]
+    ];
+    doc.autoTable({ startY: yPos, body: sumData, theme: 'grid', styles: { fontStyle: 'bold' } });
+
+    // PDF save ho jayegi
+    doc.save(`Invoice_${invoice.invoiceId}.pdf`);
+
+    // 2. WhatsApp seedha customer ki chat screen par open ho jayega
+    const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msgText)}`;
+    window.open(waUrl, '_blank');
+}
+
+// --- 3. PURCHASER BILL RECEIPT WHATSAPP (DIRECT CHAT OPEN) ---
+async function sendPurchaseWhatsApp(logId) {
+    const log = purchaseLog.find(l => l.id === logId);
+    if (!log) {
+        alert("Purchase record nahi mila!");
+        return;
+    }
+
+    const purchaser = purchasers.find(p => p.id === log.purchaserId);
+    let phone = purchaser ? purchaser.phone : null;
+    let cleanPhone = formatWhatsAppNumber(phone);
+
+    if (!cleanPhone) {
+        const inputPhone = prompt("Purchaser ka WhatsApp number likhein (e.g. 03001234567):");
+        if (!inputPhone) return;
+        cleanPhone = formatWhatsAppNumber(inputPhone);
+        if (!cleanPhone) {
+            alert("Ghalat phone number!");
+            return;
+        }
+    }
+
+    const pName = purchaser ? purchaser.name : "Supplier";
+    const shopName = appSettings.restaurantName || "MJ.Software";
+    let msgText = `*${shopName}*\n`;
+    msgText += `---------------------------------\n`;
+    msgText += `*Purchase Bill Receipt*\n\n`;
+    msgText += `🧾 *Bill #:* ${log.billNo || log.id}\n`;
+    msgText += `👤 *Supplier / Purchaser:* ${pName}\n`;
+    msgText += `💰 *Total Amount:* ${CURRENCY_SYMBOL} ${(log.grandTotal || log.totalCost).toFixed(2)}\n`;
+    msgText += `✅ *Paid Amount:* ${CURRENCY_SYMBOL} ${log.paidAmount.toFixed(2)}\n`;
+    msgText += `⏳ *Remaining Balance:* ${CURRENCY_SYMBOL} ${log.remainingBalance.toFixed(2)}\n`;
+    msgText += `---------------------------------\n`;
+    msgText += `Shukriya!`;
+
+    // 1. PDF save karein
+    const doc = new jsPDF();
+    let yPos = 15;
+    doc.setFontSize(22); doc.setFont('helvetica', 'bold');
+    doc.text(shopName, 105, yPos, { align: 'center' }); yPos += 8;
+    doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+    doc.text(`Purchase Receipt / Bill #${log.billNo || log.id}`, 105, yPos, { align: 'center' }); yPos += 12;
+
+    const itemsData = (log.items || []).map(i => [
+        i.productName,
+        i.quantity,
+        `${CURRENCY_SYMBOL} ${i.price.toFixed(2)}`,
+        `${CURRENCY_SYMBOL} ${(i.quantity * i.price).toFixed(2)}`
+    ]);
+    doc.autoTable({
+        startY: yPos,
+        head: [['Product Name', 'Qty', 'Unit Price', 'Subtotal']],
+        body: itemsData,
+        theme: 'grid',
+        headStyles: { fillColor: [240, 240, 240], textColor: [0, 0, 0] }
+    });
+    yPos = doc.previousAutoTable.finalY + 8;
+
+    const sumData = [
+        ['Grand Total:', `${CURRENCY_SYMBOL} ${(log.grandTotal || log.totalCost).toFixed(2)}`],
+        ['Amount Paid:', `${CURRENCY_SYMBOL} ${log.paidAmount.toFixed(2)}`],
+        ['Remaining Balance:', `${CURRENCY_SYMBOL} ${log.remainingBalance.toFixed(2)}`]
+    ];
+    doc.autoTable({ startY: yPos, body: sumData, theme: 'grid', styles: { fontStyle: 'bold' } });
+
+    doc.save(`Purchase_${log.billNo || log.id}.pdf`);
+
+    // 2. WhatsApp chat khol dein
+    const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msgText)}`;
+    window.open(waUrl, '_blank');
+}
+
+// --- 3. PURCHASER BILL RECEIPT WHATSAPP ---
+async function sendPurchaseWhatsApp(logId) {
+    const log = purchaseLog.find(l => l.id === logId);
+    if (!log) {
+        alert("Purchase record nahi mila!");
+        return;
+    }
+
+    const purchaser = purchasers.find(p => p.id === log.purchaserId);
+    let phone = purchaser ? purchaser.phone : null;
+    let cleanPhone = formatWhatsAppNumber(phone);
+
+    // Agar purchaser ka phone save na ho
+    if (!cleanPhone) {
+        const inputPhone = prompt("Purchaser ka WhatsApp number likhein (e.g. 03001234567):");
+        if (!inputPhone) return;
+        cleanPhone = formatWhatsAppNumber(inputPhone);
+        if (!cleanPhone) {
+            alert("Ghalat phone number!");
+            return;
+        }
+    }
+
+    const pName = purchaser ? purchaser.name : "Supplier";
+    const shopName = appSettings.restaurantName || "MJ.Software";
+    let msgText = `*${shopName}*\n`;
+    msgText += `---------------------------------\n`;
+    msgText += `*Purchase Bill Receipt*\n`;
+    msgText += `*Bill #:* ${log.billNo || log.id}\n`;
+    msgText += `*Supplier / Purchaser:* ${pName}\n`;
+    msgText += `*Total Amount:* ${CURRENCY_SYMBOL} ${(log.grandTotal || log.totalCost).toFixed(2)}\n`;
+    msgText += `*Paid Amount:* ${CURRENCY_SYMBOL} ${log.paidAmount.toFixed(2)}\n`;
+    msgText += `*Remaining Balance:* ${CURRENCY_SYMBOL} ${log.remainingBalance.toFixed(2)}\n`;
+    msgText += `---------------------------------\n`;
+    msgText += `Shukriya! Purchase receipt PDF attach hai.`;
+
+    // PDF Create karein
+    const doc = new jsPDF();
+    let yPos = 15;
+    doc.setFontSize(22); doc.setFont('helvetica', 'bold');
+    doc.text(shopName, 105, yPos, { align: 'center' }); yPos += 8;
+    doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+    doc.text(`Purchase Receipt / Bill #${log.billNo || log.id}`, 105, yPos, { align: 'center' }); yPos += 12;
+
+    const itemsData = (log.items || []).map(i => [
+        i.productName,
+        i.quantity,
+        `${CURRENCY_SYMBOL} ${i.price.toFixed(2)}`,
+        `${CURRENCY_SYMBOL} ${(i.quantity * i.price).toFixed(2)}`
+    ]);
+    doc.autoTable({
+        startY: yPos,
+        head: [['Product Name', 'Qty', 'Unit Price', 'Subtotal']],
+        body: itemsData,
+        theme: 'grid',
+        headStyles: { fillColor: [240, 240, 240], textColor: [0, 0, 0] }
+    });
+    yPos = doc.previousAutoTable.finalY + 8;
+
+    const sumData = [
+        ['Grand Total:', `${CURRENCY_SYMBOL} ${(log.grandTotal || log.totalCost).toFixed(2)}`],
+        ['Amount Paid:', `${CURRENCY_SYMBOL} ${log.paidAmount.toFixed(2)}`],
+        ['Remaining Balance:', `${CURRENCY_SYMBOL} ${log.remainingBalance.toFixed(2)}`]
+    ];
+    doc.autoTable({ startY: yPos, body: sumData, theme: 'grid', styles: { fontStyle: 'bold' } });
+
+    const pdfBlob = doc.output('blob');
+    const pdfFile = new File([pdfBlob], `Purchase_${log.billNo || log.id}.pdf`, { type: 'application/pdf' });
+
+    // Mobile par Direct Attach
+    if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        try {
+            await navigator.share({
+                files: [pdfFile],
+                title: `Purchase Bill #${log.billNo || log.id}`,
+                text: msgText
+            });
+            return;
+        } catch (err) {
+            console.log("Share cancel hua:", err);
+        }
+    }
+
+    // Computer par Direct Chat + Download
+    doc.save(`Purchase_${log.billNo || log.id}.pdf`);
+    const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msgText)}`;
+    window.open(waUrl, '_blank');
 }
 
 </script>
